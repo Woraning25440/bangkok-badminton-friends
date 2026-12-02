@@ -316,6 +316,7 @@
   .dcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;font-weight:600;font-size:16px;color:var(--navy);padding:14px 18px}
   .dcard>.ic{width:22px;height:22px;color:var(--blue)}
   .dcard>.ic:last-child{margin-left:auto;width:20px;height:20px;color:var(--navy)}
+  .msglink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
   .dcard small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
   .dcard small:empty{display:none}
   .courts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -2240,7 +2241,9 @@ $('joinForm').onsubmit = async e => {
   if (res.ok) {
     const mine = myJoined(); mine[res.id] = res.key; setMyJoined(mine);
     $('joinName').value = '';
-    msg('joinMsg', 'You\'re on the waiting list! Pay with the QR in Details & payment, then tap Add slip next to your name.', 'ok');
+    msg('joinMsg', 'You\'re on the waiting list! Complete your payment, then tap Add slip next to your name to confirm. ', 'ok');
+    const pl = document.createElement('button'); pl.type = 'button'; pl.className = 'msglink'; pl.id = 'joinPayLink';
+    pl.textContent = 'Payment Details'; pl.onclick = () => openSheet('pay'); $('joinMsg').appendChild(pl);
     lastJSON = ''; apply(res.state);
   } else msg('joinMsg', res.error);
 };
